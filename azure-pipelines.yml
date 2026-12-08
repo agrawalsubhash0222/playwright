@@ -1,0 +1,18 @@
+trigger: [main]
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    inputs: { versionSpec: '20.x' }
+  - script: npm ci
+    displayName: Install packages
+  - script: npx playwright install --with-deps
+    displayName: Install browsers
+  - script: npx playwright test
+    displayName: Run tests
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: playwright-report
+      artifact: playwright-report
